@@ -38,7 +38,7 @@ flowchart LR
 - **Internals:** schema registry, clock alignment, unit handling.
 - **In → Out:** adapter streams → typed event log.
 - **Data/algorithms:** (time, probe, value, uncertainty); interval timestamps; stream merging.
-- **Depends on:** database.
+- **Depends on:** versioned event schemas and the artifact-storage interface; persistence is provided by 7.19.
 - **Challenges:** different time bases.
 - **Test/accept:** round-trip is lossless; misaligned clocks are flagged, never silently merged.
 

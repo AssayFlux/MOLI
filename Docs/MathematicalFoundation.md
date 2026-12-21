@@ -41,19 +41,24 @@ States s₁, s₂ are **indistinguishable** under experiment set E, written s₁
 **Proposition 2 (unbounded black boxes).** For any finite experiment on a deterministic black box with unbounded state, there are two machines that agree on it and differ afterwards. Bounds or other assumptions are therefore mandatory.
 
 ## 5. Bridges [MOLI]
-A bridge from low system L to high system H is B = (α, ρ, P, I, ε):
+A bridge from a lower-level system L to a higher-level system H is B = (α, ρ, P, I, ε):
 
-- α : S_L ⇀ S_H, the partial state abstraction,
-- ρ : observation mapping,
-- P : preconditions (voltage range, clock period, no overflow),
-- I : invariant on low states,
-- ε : evidence record.
+- α : S_L ⇀ S_H is a partial state-abstraction function. It may be many-to-one; states outside its domain are not covered by the claim.
+- ρ relates or maps lower-level observable events to the corresponding higher-level events. It must preserve the observables named by the claim.
+- P is the bridge precondition, including environmental assumptions such as voltage range, clock period, reset conditions, and absence of overflow.
+- I is an invariant over lower-level states.
+- ε is an evidence bundle containing the specification version, proof or test artifacts, tool versions, provenance, and known limitations.
 
-**Forward simulation condition.** For every s with I(s) ∧ P, and every step s → s′, either α(s′) = α(s) (stuttering) or α(s) → α(s′) in H, and I(s′) holds.
+**Forward-simulation obligation.** For every admissible initial lower-level state s₀, α(s₀) must be defined and satisfy the higher-level initial-state condition. For every reachable s with I(s) and P, and every lower-level transition s —ℓ→ s′, the bridge must establish I(s′) and one of the following:
 
-Stuttering steps need a progress measure so that L cannot stutter forever unnoticed.
+1. **Stutter:** α(s′) = α(s), with a well-founded progress measure showing that an infinite lower-level execution cannot be hidden as endless stuttering when the higher-level claim requires progress.
+2. **Matched step:** a higher-level transition α(s) —h→ α(s′) exists, and h is related to ℓ by the declared event mapping ρ.
 
-**Composition.** B₂ ∘ B₁ = (α₂∘α₁, ρ₂∘ρ₁, P₁ ∧ α₁⁻¹(P₂), I₁ ∧ α₁⁻¹(I₂), ε₁ ⊓ ε₂). Forward simulations compose (established). The evidence tracking is the MOLI part.
+The bridge must also establish observation preservation for the selected observables: the observations of s and α(s) correspond under ρ. The exact event and observation relation is part of the bridge specification; it must not be assumed from state matching alone. These obligations are scoped to P, I, the covered initial states, and the declared environment.
+
+**Composition.** For compatible bridges B₁ : L→M and B₂ : M→H, the candidate composite has α = α₂∘α₁ and the composed event mapping. Its precondition includes P₁ and the pullback of P₂ through α₁; its invariant includes I₁ and the pullback of I₂. The composition is valid only when the intermediate state, event, initial-state, and observation obligations line up and the composed abstraction is defined on the claimed domain. Forward simulations compose under these compatibility conditions.
+
+Evidence is not a single numeric confidence value. The composite ε retains both evidence bundles and their provenance; the resulting logical grade is no stronger than the weakest required proof obligation. Statistical evidence remains a separate field and is not promoted to proof by composition. MOLI must define and test this evidence-composition rule as part of its formal specification.
 
 ## 6. Equivalence
 Always relative to (observables Π, preconditions P, environment model Env):

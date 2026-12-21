@@ -130,9 +130,9 @@ No experiment has been run. "Expected" means predicted.
 ## E14. Unknown hardware reconstruction
 - **Objective:** blind reconstruction.
 - **Equipment:** FPGA board, logic analyzer; a second person writes hidden designs.
-- **Method:** active learning with a declared state bound, then a physical microcontroller study.
-- **Data:** I/O traces, later power traces.
-- **Expected:** small machines recovered; rare triggers missed.
-- **Analysis:** queries to convergence; candidate set size.
-- **Validation:** reveal the design only after submission.
-- **Success:** ≥ 80% of designs up to 8 state bits recovered; every failure reports ambiguity rather than a false answer.
+- **Method:** first use resettable deterministic Mealy machines with controllable inputs, observable outputs, and a declared maximum of 8 state bits (at most 256 abstract states). State the reset, input-alphabet, output-alphabet, and query-budget assumptions. Train and evaluate on separate design families; reveal the hidden implementations only after candidate submissions. Treat physical microcontroller work as a separate follow-on experiment with its own noise and repeatability protocol.
+- **Data:** reset and input sequences, timestamped I/O traces, candidate machines, query counts, and later physical power traces with calibration metadata.
+- **Expected:** small machines may be identified up to observational equivalence; rare triggers and inaccessible states may remain unresolved.
+- **Analysis:** report candidate-set size, distinguishing-query count, state-transition coverage, and recovery under state renaming. A design is recoverable only relative to the declared query interface and hypothesis class.
+- **Validation:** reveal the design only after submission; compare the candidate against held-out sequences and an independent equivalence check where feasible.
+- **Success:** ≥ 80% of the benchmark designs that are identifiable under the declared interface are recovered up to observational equivalence within the fixed query budget. Every non-recovery reports the remaining ambiguity or the failed assumption; do not count an unidentifiable design as a reconstruction failure or report a guessed design as recovered.

@@ -33,7 +33,7 @@ Otherwise redesign the bridge model before writing more infrastructure.
 Note: this is faster than the month 9 target for MOLI-0, which includes hardening and timing analysis. Slippage is likely in weeks 4–7.
 
 ## Week 1 checklist
-- [ ] Create the repository.
+- [ ] Initialize the MOLI implementation workspace in the existing repository; record the toolchain and decision log.
 - [ ] Install ngspice, Yosys, Verilator, Z3.
 - [ ] Obtain the SKY130 PDK.
 - [ ] Write the first decision record: what MOLI-0 will **not** do.
